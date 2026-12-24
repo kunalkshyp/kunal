@@ -4,6 +4,7 @@ import SceneFallback from '../components/three/SceneFallback';
 import SplitText from '../components/reactbits/SplitText';
 import Magnet from '../components/reactbits/Magnet';
 import ShinyText from '../components/reactbits/ShinyText';
+import TextType from '../components/reactbits/TextType';
 import { profile } from '../data/profile';
 
 const SceneCanvas = lazy(() => import('../components/three/SceneCanvas'));
@@ -92,7 +93,29 @@ export default function Hero() {
               </span>
             </h1>
 
-            <p className="lead-copy mt-7 max-w-xl text-[#D0CCC3]">
+            <div className="mt-5 min-h-[1.75rem]">
+              <TextType
+                as="p"
+                text={[
+                  'Software Engineer',
+                  'Full-Stack Builder',
+                  'AI & ML Undergraduate',
+                  'Problem Solver',
+                ]}
+                prefix="// "
+                prefixColor="#C65D3A"
+                typingSpeed={65}
+                deletingSpeed={35}
+                pauseDuration={2100}
+                showCursor
+                cursorStyle="bar"
+                cursorColor="#C65D3A"
+                loop
+                className="font-meta text-[0.78rem] md:text-[0.84rem] text-[#F3F1EB]/90"
+              />
+            </div>
+
+            <p className="lead-copy mt-5 max-w-xl text-[#D0CCC3]">
               {profile.heroIntro}
             </p>
 
