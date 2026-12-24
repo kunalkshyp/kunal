@@ -3,27 +3,33 @@ import AnimatedContent from '../components/reactbits/AnimatedContent';
 import LogoLoop from '../components/reactbits/LogoLoop';
 import { skillGroups } from '../data/skills';
 
+const DEVICON_BASE = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
+
 const TECH_LOGOS = [
-  { name: 'Java', tag: 'LANG' },
-  { name: 'Python', tag: 'LANG' },
-  { name: 'JavaScript', tag: 'LANG' },
-  { name: 'Go', tag: 'SYS' },
-  { name: 'React', tag: 'UI' },
-  { name: 'Tailwind CSS', tag: 'UI' },
-  { name: 'Node.js', tag: 'API' },
-  { name: 'FastAPI', tag: 'API' },
-  { name: 'MongoDB', tag: 'DB' },
-  { name: 'PostgreSQL', tag: 'DB' },
-  { name: 'PyTorch', tag: 'AI/ML' },
-  { name: 'Git', tag: 'TOOL' },
+  { name: 'Java', icon: `${DEVICON_BASE}/java/java-original.svg` },
+  { name: 'Python', icon: `${DEVICON_BASE}/python/python-original.svg` },
+  { name: 'JavaScript', icon: `${DEVICON_BASE}/javascript/javascript-original.svg` },
+  { name: 'Go', icon: `${DEVICON_BASE}/go/go-original-wordmark.svg` },
+  { name: 'React', icon: `${DEVICON_BASE}/react/react-original.svg` },
+  { name: 'Tailwind CSS', icon: `${DEVICON_BASE}/tailwindcss/tailwindcss-original.svg` },
+  { name: 'Node.js', icon: `${DEVICON_BASE}/nodejs/nodejs-original.svg` },
+  { name: 'FastAPI', icon: `${DEVICON_BASE}/fastapi/fastapi-original.svg` },
+  { name: 'MongoDB', icon: `${DEVICON_BASE}/mongodb/mongodb-original.svg` },
+  { name: 'PostgreSQL', icon: `${DEVICON_BASE}/postgresql/postgresql-original.svg` },
+  { name: 'PyTorch', icon: `${DEVICON_BASE}/pytorch/pytorch-original.svg` },
+  { name: 'Git', icon: `${DEVICON_BASE}/git/git-original.svg` },
 ].map((tech) => ({
   node: (
-    <span className="inline-flex items-baseline gap-2.5 border border-[#292824] bg-[#161614]/80 px-5 py-3 backdrop-blur-sm transition-colors duration-200 hover:border-[#C65D3A]">
-      <span className="font-editorial text-2xl leading-none text-[#F3F1EB]">
+    <span className="inline-flex items-center gap-3 border border-[#292824] bg-[#161614]/85 px-5 py-3 backdrop-blur-sm transition-colors duration-200 hover:border-[#C65D3A]">
+      <img
+        src={tech.icon}
+        alt={`${tech.name} logo`}
+        loading="lazy"
+        decoding="async"
+        className="h-7 w-auto max-w-[2.5rem] object-contain"
+      />
+      <span className="font-meta text-[0.7rem] text-[#F3F1EB]">
         {tech.name}
-      </span>
-      <span className="font-meta text-[0.58rem] text-[#C65D3A]">
-        {tech.tag}
       </span>
     </span>
   ),
@@ -44,7 +50,7 @@ export default function Skills() {
           lines={['TOOLS ARE ONLY', 'AS GOOD AS', 'WHAT YOU BUILD.']}
         />
 
-        {/* Official React Bits LogoLoop marquee */}
+        {/* Official React Bits LogoLoop marquee with verified SVG tech logos */}
         <AnimatedContent distance={24} duration={0.65} className="mt-12 md:mt-16">
           <div className="mb-3 flex items-center justify-between">
             <span className="font-meta text-[0.6rem] text-[#9A968E]">
@@ -59,14 +65,14 @@ export default function Skills() {
               logos={TECH_LOGOS}
               speed={60}
               direction="left"
-              logoHeight={46}
+              logoHeight={52}
               gap={28}
               pauseOnHover
               scaleOnHover
               fadeOut
               fadeOutWidth={0.1}
               draggable
-              ariaLabel="Core technology stack loop"
+              ariaLabel="Core technology stack logos"
             />
           </div>
         </AnimatedContent>
