@@ -1,32 +1,35 @@
 import SectionHeading from '../components/ui/SectionHeading';
 import AnimatedContent from '../components/reactbits/AnimatedContent';
-import FlexCarousel from '../components/reactbits/FlexCarousel';
+import LogoLoop from '../components/reactbits/LogoLoop';
 import { skillGroups } from '../data/skills';
 
-const makeSkillPlate = (code, title, subtitle) =>
-  `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520" fill="none">
-      <rect width="420" height="520" fill="#161614"/>
-      <rect x="20" y="20" width="380" height="480" stroke="#292824" stroke-width="2"/>
-      <text x="44" y="68" fill="#C65D3A" font-family="monospace" font-size="16" letter-spacing="3">${code}</text>
-      <circle cx="210" cy="240" r="92" stroke="#F3F1EB" stroke-width="1" opacity="0.16"/>
-      <circle cx="210" cy="240" r="46" stroke="#C65D3A" stroke-width="1.5" opacity="0.6"/>
-      <text x="210" y="250" text-anchor="middle" fill="#F3F1EB" font-family="Georgia, serif" font-size="44">${title}</text>
-      <line x1="44" y1="432" x2="376" y2="432" stroke="#292824" stroke-width="1.5"/>
-      <text x="44" y="468" fill="#9A968E" font-family="monospace" font-size="13" letter-spacing="2">${subtitle}</text>
-    </svg>
-  `)}`;
-
-const CAROUSEL_ITEMS = [
-  { src: makeSkillPlate('01', 'React', 'FRONTEND UI'), title: 'React' },
-  { src: makeSkillPlate('02', 'FastAPI', 'BACKEND API'), title: 'FastAPI' },
-  { src: makeSkillPlate('03', 'Three.js', '3D & WEBGL'), title: 'Three.js' },
-  { src: makeSkillPlate('04', 'PyTorch', 'AI / ML'), title: 'PyTorch' },
-  { src: makeSkillPlate('05', 'Go', 'SYSTEMS'), title: 'Go' },
-  { src: makeSkillPlate('06', 'PostgreSQL', 'RELATIONAL DB'), title: 'PostgreSQL' },
-  { src: makeSkillPlate('07', 'MongoDB', 'DOCUMENT DB'), title: 'MongoDB' },
-  { src: makeSkillPlate('08', 'Python', 'AUTOMATION'), title: 'Python' },
-];
+const TECH_LOGOS = [
+  { name: 'Java', tag: 'LANG' },
+  { name: 'Python', tag: 'LANG' },
+  { name: 'JavaScript', tag: 'LANG' },
+  { name: 'Go', tag: 'SYS' },
+  { name: 'React', tag: 'UI' },
+  { name: 'Tailwind CSS', tag: 'UI' },
+  { name: 'Node.js', tag: 'API' },
+  { name: 'FastAPI', tag: 'API' },
+  { name: 'MongoDB', tag: 'DB' },
+  { name: 'PostgreSQL', tag: 'DB' },
+  { name: 'PyTorch', tag: 'AI/ML' },
+  { name: 'Git', tag: 'TOOL' },
+].map((tech) => ({
+  node: (
+    <span className="inline-flex items-baseline gap-2.5 border border-[#292824] bg-[#161614]/80 px-5 py-3 backdrop-blur-sm transition-colors duration-200 hover:border-[#C65D3A]">
+      <span className="font-editorial text-2xl leading-none text-[#F3F1EB]">
+        {tech.name}
+      </span>
+      <span className="font-meta text-[0.58rem] text-[#C65D3A]">
+        {tech.tag}
+      </span>
+    </span>
+  ),
+  title: tech.name,
+  ariaLabel: tech.name,
+}));
 
 export default function Skills() {
   return (
@@ -41,28 +44,29 @@ export default function Skills() {
           lines={['TOOLS ARE ONLY', 'AS GOOD AS', 'WHAT YOU BUILD.']}
         />
 
-        {/* Official React Bits FlexCarousel */}
+        {/* Official React Bits LogoLoop marquee */}
         <AnimatedContent distance={24} duration={0.65} className="mt-12 md:mt-16">
-          <div className="mb-2 flex items-center justify-between">
+          <div className="mb-3 flex items-center justify-between">
             <span className="font-meta text-[0.6rem] text-[#9A968E]">
-              Drag to inspect core stack
+              Core Engineering Stack &mdash; Hover to pause
             </span>
             <span className="font-meta text-[0.6rem] text-[#C65D3A]">
-              Flex Carousel
+              Logo Loop
             </span>
           </div>
-          <div className="h-[19rem] sm:h-[22rem] w-full border border-[#292824] bg-[#121210] overflow-hidden">
-            <FlexCarousel
-              items={CAROUSEL_ITEMS}
-              preset="liquid"
-              intro="fade"
-              cardHeight={0.74}
-              gap={16}
-              radius={0}
-              fit="portrait"
-              captureWheel={false}
-              focusOnClick={false}
-              captions={false}
+          <div className="border-y border-[#292824] py-6 overflow-hidden">
+            <LogoLoop
+              logos={TECH_LOGOS}
+              speed={60}
+              direction="left"
+              logoHeight={46}
+              gap={28}
+              pauseOnHover
+              scaleOnHover
+              fadeOut
+              fadeOutWidth={0.1}
+              draggable
+              ariaLabel="Core technology stack loop"
             />
           </div>
         </AnimatedContent>

@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import ClickSpark from './components/reactbits/ClickSpark';
 import LiquidChrome from './components/reactbits/LiquidChrome';
+import GhostCursor from './components/reactbits/GhostCursor';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import PageTransition from './components/layout/PageTransition';
@@ -47,6 +48,28 @@ export default function App() {
             {/* Dark editorial scrim for crisp typography contrast across all sections */}
             <div className="absolute inset-0 bg-[#0E0E0D]/58" />
           </div>
+
+          {/* Subtle ambient Ghost Cursor trail (desktop, respects reduced motion) */}
+          {!reducedMotion && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none fixed inset-0 z-20 overflow-hidden"
+            >
+              <GhostCursor
+                color="#C65D3A"
+                brightness={0.6}
+                size={68}
+                trailLength={38}
+                inertia={0.55}
+                turbulence={0.45}
+                bloomStrength={0.42}
+                grainIntensity={0.04}
+                maxDevicePixelRatio={1.5}
+                theme="dark"
+                zIndex={20}
+              />
+            </div>
+          )}
 
           <div className="relative z-10 flex min-h-screen flex-col">
             <Navbar />
